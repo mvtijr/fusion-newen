@@ -20,7 +20,11 @@ const SERVICE_MODES: ServiceMode[] = [
   'Consumo en Mesa',
 ];
 
-export const CartDrawer: React.FC = () => {
+interface CartDrawerProps {
+  onExploreMenu?: () => void;
+}
+
+export const CartDrawer: React.FC<CartDrawerProps> = ({ onExploreMenu }) => {
   const {
     items,
     totalItems,
@@ -140,7 +144,10 @@ export const CartDrawer: React.FC = () => {
                   </p>
                   <button
                     type="button"
-                    onClick={closeDrawer}
+                    onClick={() => {
+                      closeDrawer();
+                      onExploreMenu?.();
+                    }}
                     className="mt-5 cursor-pointer rounded-xl bg-carmine px-5 py-2.5 text-sm font-semibold text-white hover:bg-carmine-hover"
                   >
                     Explorar la Carta

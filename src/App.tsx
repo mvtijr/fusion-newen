@@ -199,12 +199,14 @@ function MenuShell() {
       if (!el) return;
       const navEl = document.querySelector<HTMLElement>('[data-sticky-navigator]');
       const headerEl = document.querySelector<HTMLElement>('header');
-      const stickyHeight = navEl
-        ? (headerEl?.offsetHeight || 64) + navEl.offsetHeight
-        : headerEl?.offsetHeight || 64;
+      const headerHeight = headerEl?.offsetHeight || 64;
+      const isNavTarget = navEl !== null && el === navEl;
+      const stickyHeight =
+        navEl && !isNavTarget ? headerHeight + navEl.offsetHeight : headerHeight;
+      const offsetPadding = isNavTarget ? 0 : 16;
       const targetTop = Math.max(
         0,
-        el.getBoundingClientRect().top + window.scrollY - stickyHeight - 16
+        el.getBoundingClientRect().top + window.scrollY - stickyHeight - offsetPadding
       );
       window.scrollTo({
         top: targetTop,
@@ -216,7 +218,7 @@ function MenuShell() {
     window.setTimeout(() => {
       const el = document.getElementById(id);
       const navEl = document.querySelector<HTMLElement>('[data-sticky-navigator]');
-      if (!el || !navEl) return;
+      if (!el || !navEl || el === navEl) return;
       const minClearance = navEl.getBoundingClientRect().bottom + 14;
       const currentTop = el.getBoundingClientRect().top;
       if (Math.abs(currentTop - minClearance) > 24) {
@@ -369,7 +371,7 @@ function MenuShell() {
       <Footer onNavigateCategory={handleSelectCategory} />
 
       <ProductModal item={modalItem} onClose={() => setModalItem(null)} />
-      <CartDrawer />
+      <CartDrawer onExploreMenu={() => scrollToElementId('carta-completa')} />
     </div>
   );
 }
