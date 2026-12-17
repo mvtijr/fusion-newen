@@ -26,32 +26,36 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="inicio"
-      className="relative z-10 flex min-h-[340px] items-end justify-center overflow-hidden bg-[#0B0B0C] sm:aspect-video sm:max-h-[600px] sm:w-full"
+      className="relative z-10 flex h-[360px] w-full items-end justify-center overflow-hidden bg-[#0B0B0C] sm:h-[clamp(380px,calc(100svh-4rem),560px)]"
     >
       <h1 className="sr-only">
         Fusión Newen — Sushi Nikkei, Sanguchería y Bar en Cañete
       </h1>
 
-      {/* Compressed Web-Optimized MP4 Video (856 KB, 720p, faststart, muted) */}
-      <video
-        ref={videoRef}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        poster="/images/brand/hero-video-poster.jpg"
-        aria-label="Fusión Newen — Animación de bienvenida"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center sm:object-contain"
-      >
-        <source src="/videos/hero-emblem.mp4" type="video/mp4" />
-      </video>
-
-      {/* Subtle Side Vignettes on Wide Desktop so 16:9 Video Blends Seamlessly */}
-      <div
+      {/* Ambient Blurred Backdrop on Wide Screens so 16:9 Video Has No Black Sidebars */}
+      <img
+        src="/images/brand/hero-video-poster.jpg"
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_right,#0B0B0C_0%,transparent_14%,transparent_86%,#0B0B0C_100%)] sm:block"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full scale-110 object-cover blur-2xl brightness-[0.42] saturate-125 sm:block"
       />
+
+      {/* Compressed Web-Optimized MP4 Video (native 16:9, feathered edges on wide screens) */}
+      <div className="pointer-events-none absolute inset-0 sm:inset-y-0 sm:right-auto sm:left-1/2 sm:aspect-video sm:w-auto sm:-translate-x-1/2 sm:[mask-image:linear-gradient(to_right,transparent_0%,black_9%,black_91%,transparent_100%)]">
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster="/images/brand/hero-video-poster.jpg"
+          aria-label="Fusión Newen — Animación de bienvenida"
+          className="h-full w-full object-cover object-center"
+        >
+          <source src="/videos/hero-emblem.mp4" type="video/mp4" />
+        </video>
+      </div>
 
       {/* Subtle Bottom Scrim for Location & Phone Readability */}
       <div
