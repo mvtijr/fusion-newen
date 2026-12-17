@@ -184,25 +184,12 @@ export const MenuNavigator: React.FC<MenuNavigatorProps> = ({
                   {totalMatchingCount} {totalMatchingCount === 1 ? 'producto' : 'productos'}
                 </span>
 
-                {/* Two Box-Free View Modes: Galería Abierta vs Lista Editorial */}
+                {/* Two Box-Free View Modes: Lista Editorial (default) vs Galería Abierta */}
                 <div
                   role="group"
                   aria-label="Estilo de vista de la carta"
                   className="inline-flex items-center gap-1 border-l border-subtle pl-3"
                 >
-                  <button
-                    type="button"
-                    onClick={() => onViewModeChange('gallery')}
-                    aria-pressed={viewMode === 'gallery'}
-                    className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
-                      viewMode === 'gallery'
-                        ? 'bg-obsidian text-white'
-                        : 'text-ink-secondary hover:text-ink'
-                    }`}
-                  >
-                    <LayoutGrid className="h-3.5 w-3.5" />
-                    <span>Galería</span>
-                  </button>
                   <button
                     type="button"
                     onClick={() => onViewModeChange('editorial')}
@@ -215,6 +202,19 @@ export const MenuNavigator: React.FC<MenuNavigatorProps> = ({
                   >
                     <List className="h-3.5 w-3.5" />
                     <span>Lista</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onViewModeChange('gallery')}
+                    aria-pressed={viewMode === 'gallery'}
+                    className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
+                      viewMode === 'gallery'
+                        ? 'bg-obsidian text-white'
+                        : 'text-ink-secondary hover:text-ink'
+                    }`}
+                  >
+                    <LayoutGrid className="h-3.5 w-3.5" />
+                    <span>Galería</span>
                   </button>
                 </div>
               </div>

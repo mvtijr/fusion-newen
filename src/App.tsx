@@ -36,7 +36,7 @@ function MenuShell() {
   const [activeBlock, setActiveBlock] = useState<BlockTabId>('sushi-nikkei');
   const [showAllInBlock, setShowAllInBlock] = useState(false);
   const [slideDirection, setSlideDirection] = useState<'next' | 'prev'>('next');
-  const [viewMode, setViewMode] = useState<MenuViewMode>('gallery');
+  const [viewMode, setViewMode] = useState<MenuViewMode>('editorial');
   const [activeCategoryId, setActiveCategoryId] = useState(
     catalog.categories[0]?.id || 'section-sushi-rolls'
   );
