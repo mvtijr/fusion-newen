@@ -91,17 +91,26 @@ export const MenuNavigator: React.FC<MenuNavigatorProps> = ({
   isGlobalSearchActive,
 }) => {
   const [isGridOpen, setIsGridOpen] = useState(false);
+  const pillRailRef = useRef<HTMLDivElement | null>(null);
   const pillRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
+    const rail = pillRailRef.current;
     const activeBtn = pillRefs.current[activeCategoryId];
-    if (activeBtn) {
-      activeBtn.scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest',
-      });
-    }
+    if (!rail || !activeBtn) return;
+
+    // Scroll only the horizontal sub-category rail so we never trigger vertical page scroll on load
+    const railRect = rail.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const targetLeft =
+      rail.scrollLeft +
+      (btnRect.left - railRect.left) -
+      (rail.clientWidth - btnRect.width) / 2;
+
+    rail.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: 'smooth',
+    });
   }, [activeCategoryId]);
 
   return (
@@ -240,7 +249,10 @@ export const MenuNavigator: React.FC<MenuNavigatorProps> = ({
           </div>
 
           {/* Sub-Category Underline Rail (Lateral tabs inside active block) */}
-          <div className="mt-1 flex items-center gap-5 overflow-x-auto border-t border-subtle/50 pt-2 no-scrollbar">
+          <div
+            ref={pillRailRef}
+            className="mt-1 flex items-center gap-5 overflow-x-auto border-t border-subtle/50 pt-2 no-scrollbar"
+          >
             {!isGlobalSearchActive &&
               activeBlock !== 'all' &&
               visibleCategories.length > 1 && (
